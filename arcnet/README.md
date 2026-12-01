@@ -30,7 +30,7 @@ package release CI independently of application deployments. ArcNet owns the
 publisher and verifier; target projects do not copy their implementations.
 [Package releases](package-releases.md).
 
-[Desktop releases](desktop-releases.md) are another independent layer. The tooling is available in every ArcNet installation; no Electron dependency, desktop workflow or signing consumers are installed until an app needs them. Adding Electron activates setup through its extension guide, without requiring hosted applications.
+[Desktop releases](desktop-releases.md) are another independent layer. The tooling is available in every ArcNet installation; a workflow that releases on every push to `main` is installed before Electron and skips successfully when no app exists. Adding an app activates discovery without workflow editing or hosted applications. Signing credentials are checked only for actual releases.
 
 ## What ArcNet currently supports
 
@@ -42,7 +42,7 @@ publisher and verifier; target projects do not copy their implementations.
 | Redis                      | Shared URL can be supplied through secrets; ArcNet does not provision project-scoped access yet |
 | S3                         | Private `arcnet.<project>.backend` bucket by default; browser CORS follows app domains          |
 | Bull workers               | Deferred; no qualified shared worker deployment                                                 |
-| Desktop releases | Built-in tooling and workflow template, activated when an Electron app is added; signing, installers and update feeds |
+| Desktop releases | Preinstalled push-to-main workflow with runtime app discovery and automatic versions; no-app skip, signing, installers and update feeds |
 | Public package publishing | [npm releases](package-releases.md): packed-content comparison, patch publishing, verification and optional CI |
 | Private package publishing | [GitHub Packages](private-package-publishing.md): one setup command from Tools for declared packages, npmrc routing, Zap tasks, private release CI and authenticated verification |
 

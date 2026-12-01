@@ -42,7 +42,7 @@ Use `secrets add` instead of `init` when the project source already exists. Thes
 
 ## Desktop capability
 
-Desktop support is included in ArcNet. For a project without Electron, leave it inactive: do not create desktop workflows or consumers. If Electron is already present, follow [Desktop releases](desktop-releases.md) as part of this setup, preserving the current release policy. When Electron is added later, its extension follows the same guide. Desktop delivery requires shared secrets and app-specific release configuration, not hosting services.
+ArcNet setup installs the managed desktop workflow, which releases on every push to `main`, even without Electron. Runtime discovery skips native jobs when no app is present. Adding an Electron app needs no workflow changes; follow [Desktop releases](desktop-releases.md) for required app metadata and credentials. Existing custom desktop workflows are preserved. No desktop credential consumers or signing checks are added to ordinary validation; actual release commands resolve their mappings when needed. Desktop delivery does not require hosting services.
 
 ## Select applications (full setup only)
 

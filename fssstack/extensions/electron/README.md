@@ -16,7 +16,7 @@ mkdir -p apps/desktop/src
 curl --fail --location --output apps/desktop/src/main.ts https://raw.githubusercontent.com/mp-lb/stackforge/main/fssstack/extensions/electron/templates/desktop-main.ts
 ```
 
-Edit the copied files for the project: set the package name, `build.appId`, `build.productName`, and the hosted HTTPS URL in `desktop-main.ts`. Set the homepage, Linux package and executable names, matching `desktopName` (the executable name plus `.desktop`), and package maintainer. For ArcNet projects, activate [desktop releases](../../../arcnet/desktop-releases.md) as part of adding this extension; no separate augmentation is needed. Before installing, approve the copied package's native install scripts in `pnpm-workspace.yaml`:
+Edit the copied files for the project: set the package name, `build.appId`, `build.productName`, and the hosted HTTPS URL in `desktop-main.ts`. Set the homepage, Linux package and executable names, matching `desktopName` (the executable name plus `.desktop`), and package maintainer. For ArcNet projects, follow [desktop releases](../../../arcnet/desktop-releases.md) for app metadata and credential readiness. The preinstalled workflow discovers this app automatically; do not copy or edit a desktop workflow. For older ArcNet installations, upgrade and run `pnpm exec arcnet desktop setup` once. No separate augmentation is needed. Before installing, approve the copied package's native install scripts in `pnpm-workspace.yaml`:
 
 ```yaml
 allowBuilds:
