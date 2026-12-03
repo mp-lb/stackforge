@@ -42,7 +42,7 @@ Use `secrets add` instead of `init` when the project source already exists. Thes
 
 ## Desktop capability
 
-ArcNet setup installs the managed desktop workflow, which releases on every push to `main`, even without Electron. Runtime discovery skips native jobs when no app is present. Adding an Electron app needs no workflow changes; follow [Desktop releases](desktop-releases.md) for required app metadata and credentials. Existing custom desktop workflows are preserved. No desktop credential consumers or signing checks are added to ordinary validation; actual release commands resolve their mappings when needed. Desktop delivery does not require hosting services.
+ArcNet setup installs the managed desktop workflow, which releases on every push to `main`, even without Electron. Runtime discovery skips native jobs when no app is present, and skips apps whose installer inputs are unchanged. Adding an Electron app needs no workflow changes; follow [Desktop releases](desktop-releases.md) for required app metadata and credentials. Replace an existing custom desktop workflow with the managed one. No desktop credential consumers or signing checks are added to ordinary validation; actual release commands resolve their mappings when needed. Desktop delivery does not require hosting services.
 
 ## Select applications (full setup only)
 
