@@ -2,7 +2,7 @@
 
 Current ownership (24 November 2026): FSS Stack owns tool selection, code style and shared context defaults. ArcNet owns desktop release setup. Older augmentation context paths are compatibility references. The adoption notes below are historical; no downstream context recompilation is required by this change.
 
-Reconciled 30 October 2026. Stackforge owns the shared defaults and extension installation policy; project maintainers own local facts and product-specific rules. Factory aliases Berth.
+Reconciled 30 October 2026. Stackforge owns the shared defaults and extension installation policy; project maintainers own local facts and product-specific rules.
 
 ## Shared and local context
 
