@@ -133,6 +133,8 @@ does not change permissions or the identity used in GitHub Actions.
 
 Commit the completed configuration and push to `main` to run delivery. Vercel-only projects need no GCP bootstrap. Check the deployment workflow, then verify the live result.
 
+**A new Cloud Run custom domain has no HTTPS for a while.** Google issues its certificate only after the first deploy creates the domain mapping and DNS record, which usually takes 15–30 minutes and occasionally up to an hour. Until then TLS connections to the domain fail (curl exit 35, browsers show a connection error, and clients retry forever), while the service already answers on its native `*.run.app` URL. Expect this, tell the user, and test on the native URL meanwhile. Check progress with `gcloud beta run domain-mappings describe --domain <domain> --region <region> --project <gcp-project>`: `CertificatePending` is normal. Investigate only if it lasts over an hour, starting with the domain's DNS and its CAA records, which must allow `pki.goog`.
+
 ## Live completion checks
 
 Full setup completes when the selected services work at their real release URLs. Verify what the project uses:
@@ -140,7 +142,7 @@ Full setup completes when the selected services work at their real release URLs.
 - Landing/app HTTPS, including a direct load of application routes.
 - Backend health with a real database check when selected, allowed frontend origins, and rejection of unauthenticated access to protected procedures.
 - A real production sign-in reaching an authenticated app-to-API response when auth is selected. Use the user's authenticated browser where appropriate.
-- Custom-domain TLS as well as DNS. An authorized native HTTPS hostname can be used while issuance is pending; switch only after verifying the custom host.
+- Custom-domain TLS as well as DNS. A new Cloud Run domain's certificate takes 15–60 minutes after the first deploy (see above). An authorized native HTTPS hostname can be used while issuance is pending; switch only after verifying the custom host.
 
 Report the verified URLs and remaining blockers to the project-creation process. Passing CI or creating provider resources alone does not complete full setup.
 
